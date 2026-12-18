@@ -1,89 +1,78 @@
-# HireTrack — AI Job & Internship Tracker
+# HireTrack
 
-A full-stack Next.js app that helps students track job and internship applications, with three Google Gemini AI features.
+HireTrack is a web app for keeping track of job and internship applications. While applying for internships I kept losing track of where I had applied, what the deadlines were and which skills each role needed, so I built this to keep everything in one place. It also uses Google Gemini to save time on the boring parts.
 
-**Problem:** Students apply to many jobs and internships across LinkedIn, Naukri and company sites. They lose track of deadlines and statuses, and don't know which skills they are missing for each role.
-**Target users:** College students and freshers looking for internships and jobs.
-**Inspiration:** Job-tracker products on Product Hunt (e.g. Huntr, Teal). HireTrack is my own simplified build with AI features focused on freshers.
+The idea is based on job trackers like [Huntr](https://www.producthunt.com/products/huntr) on Product Hunt. I made my own simpler version aimed at students and freshers, with a few AI features added.
 
 ## Features
-- Dashboard with stats (Total / Applied / Interview / Offer / Rejected) and upcoming deadlines
-- Add, view, edit and delete applications (full CRUD through REST API routes)
+
+- Dashboard showing how many applications are applied, in interview, offered or rejected, plus upcoming deadlines
+- Add, view, edit and delete applications
 - Search by company, role or skill, and filter by status
-- Profile page with your skills (saved in the browser)
-- Light / dark mode
-- Responsive on mobile and desktop
+- Profile page where you add your skills
+- Light and dark mode
+- Works on mobile and desktop
 
-### AI features (Google Gemini)
-1. **AI Autofill:** paste a job description and Gemini fills in company, role, location, job type, deadline and skills.
-2. **AI Skill Match:** compares your profile skills with the job and gives a match %, the skills you have, the skills you're missing, and tips.
-3. **AI Interview Prep:** generates Technical, HR and Behavioural questions for the role, with answer hints.
+**AI features (Google Gemini)**
 
-## Tech stack
-Next.js (App Router) · React 19 · Tailwind CSS v4 · React Context API · Next.js API routes · MongoDB Atlas · Google Gemini API
+- **Autofill:** paste a job description and it fills in the company, role, location, job type, deadline and required skills
+- **Skill match:** compares your skills with the job and shows a match percentage, the skills you're missing and some tips
+- **Interview prep:** generates technical, HR and behavioural questions for the role with hints for answering
 
-## Assignment requirement checklist
-| Requirement | Where |
-|---|---|
-| Functional components, JSX, props destructuring | all files in `components/` |
-| Reusable components | `Button`, `Card`, `StatusBadge`, `SkillTags`, `Loader`, `ErrorMessage`, `EmptyState`, `StatsCard`, `ApplicationCard`, `ApplicationForm`, `FilterBar` |
-| Conditional + list rendering | `app/page.js`, `app/applications/page.js` |
-| Routing & navigation | `app/` folders, `components/Navbar.js`, dynamic route `[id]` |
-| useState / useEffect | `context/*`, `components/ApplicationForm.js` |
-| Objects & arrays in state | form object, applications array, skills array |
-| Event handling, controlled forms, validation | `components/ApplicationForm.js`, `app/profile/page.js`, `lib/validate.js` |
-| Component communication | `FilterBar` → parent via callback props |
-| Context API (createContext, Provider, useContext) | `context/ApplicationsContext.js`, `context/ProfileContext.js` |
-| Tailwind, Flexbox, Grid, responsive | everywhere (`sm:`, `md:`, `lg:` classes) |
-| REST API + Fetch + CRUD | `app/api/applications/*`, `context/ApplicationsContext.js` |
-| Loading & error handling | `Loader`, `ErrorMessage`, try/catch in context and pages |
-| AI integration | `app/api/ai/*`, `lib/gemini.js` |
-| API keys hidden | `.env.local` (git-ignored), Gemini is only called from the server |
+## Built with
 
-## Folder structure
+- Next.js (App Router) and React
+- Tailwind CSS
+- React Context API for shared state
+- Next.js API routes with MongoDB Atlas
+- Google Gemini API
+
+## Project structure
+
 ```
 app/
-  page.js                     Dashboard
-  applications/page.js        List + search + filter
-  applications/new/page.js    Add (with AI autofill)
-  applications/[id]/page.js   Details + AI match + AI interview prep
-  applications/[id]/edit/     Edit
-  profile/page.js             Skills profile
-  api/applications/           REST CRUD (GET, POST, PUT, DELETE)
-  api/ai/                     extract, match, interview (Gemini)
-components/                   Reusable UI
-context/                      ApplicationsContext, ProfileContext
-lib/                          db.js (MongoDB), gemini.js, validate.js
+  page.js                     dashboard
+  applications/               list, add, details and edit pages
+  profile/                    profile page
+  api/applications/           CRUD API
+  api/ai/                     Gemini routes (extract, match, interview)
+components/                   reusable UI components
+context/                      ApplicationsContext and ProfileContext
+lib/                          database, Gemini helper and validation
 ```
 
-## Run locally
-1. Install Node.js 20 or later.
-2. In this folder, run:
-   ```bash
-   npm install
-   cp .env.example .env.local     # on Windows: copy .env.example .env.local
-   ```
-3. Open `.env.local` and paste your `GEMINI_API_KEY` and `MONGODB_URI` (see below).
-4. Run `npm run dev` and open http://localhost:3000
+## Running it locally
 
-> If `MONGODB_URI` is empty, the app uses a temporary in-memory store so you can still try it. That data resets when the server restarts, so set up MongoDB before you deploy.
+You need Node.js 20 or later.
 
-## Get the keys
-**Gemini API key**
-1. Go to https://aistudio.google.com/apikey and sign in with Google.
-2. Click **Create API key** and copy it into `GEMINI_API_KEY`.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-**MongoDB Atlas (free)**
-1. Sign up at https://www.mongodb.com/cloud/atlas and create a free **M0** cluster.
-2. Go to **Database Access** and add a user with a username and password.
-3. Go to **Network Access** and add the IP `0.0.0.0/0` (allow from anywhere, which Vercel needs).
-4. Go to **Database > Connect > Drivers** and copy the connection string. Replace `<password>` with your password and paste it into `MONGODB_URI`.
+Then open http://localhost:3000.
 
-## Deploy on Vercel
-1. Push this folder to a new GitHub repository. `.env.local` is ignored automatically, so your keys stay private.
-2. Go to https://vercel.com, sign in with GitHub, click **Add New > Project** and import the repo.
-3. Under **Environment Variables**, add `GEMINI_API_KEY` and `MONGODB_URI`.
-4. Click **Deploy**. You get a live link like `https://hiretrack-yourname.vercel.app`.
+On Windows you can also just double-click `start-hiretrack.bat`.
+
+Add your keys to `.env.local`:
+
+```
+GEMINI_API_KEY=your_gemini_key
+MONGODB_URI=your_mongodb_connection_string
+```
+
+- Gemini key: https://aistudio.google.com/apikey
+- MongoDB: create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas), add a database user, allow access from `0.0.0.0/0` and copy the connection string
+
+If `MONGODB_URI` is left empty the app uses temporary in-memory data, which resets when the server restarts.
+
+## Deployment
+
+Deployed on Vercel. Import the repo, add `GEMINI_API_KEY` and `MONGODB_URI` as environment variables, and deploy.
+
+Live link: _coming soon_
 
 ## Screenshots
-Add screenshots of the Dashboard, Add (AI Autofill), Details (AI Match + Interview Prep) and the mobile view here.
+
+_Coming soon_
