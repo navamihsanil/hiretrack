@@ -71,7 +71,7 @@ If `MONGODB_URI` is left empty the app uses temporary in-memory data, which rese
 
 Deployed on Vercel. Import the repo, add `GEMINI_API_KEY` and `MONGODB_URI` as environment variables, and deploy.
 
-Live link: _coming soon_
+Live link: https://hiretrack-7brz.vercel.app
 
 ## Screenshots
 
